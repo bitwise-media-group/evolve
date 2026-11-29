@@ -25,14 +25,13 @@ type Copilot struct {
 
 // NewCopilot returns the builtin Copilot harness.
 func NewCopilot() *Copilot {
-	return &Copilot{base: base{
+	return &Copilot{
 		id:   model.HarnessCopilot,
 		name: "GitHub Copilot",
 		clis: []string{"copilot"},
 		// Non-interactive auth precedence, highest first (GitHub Docs).
 		envKeys:   []string{"COPILOT_GITHUB_TOKEN", "GH_TOKEN", "GITHUB_TOKEN"},
-		skillDirs: []string{filepath.Join(".copilot", "skills")},
-	}}
+		skillDirs: []string{filepath.Join(".copilot", "skills")}}
 }
 
 // copilotHomeRel is the workspace-relative COPILOT_HOME evolve gives the

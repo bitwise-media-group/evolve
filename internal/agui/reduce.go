@@ -6,6 +6,7 @@ package agui
 import (
 	"crypto/rand"
 	"encoding/json"
+	"slices"
 	"strings"
 )
 
@@ -317,8 +318,8 @@ func (c *conversation) materialize() {
 
 // find returns the history index of message id, or -1.
 func (c *conversation) find(id string) int {
-	for i := len(c.history) - 1; i >= 0; i-- {
-		if c.history[i].ID == id {
+	for i, v := range slices.Backward(c.history) {
+		if v.ID == id {
 			return i
 		}
 	}

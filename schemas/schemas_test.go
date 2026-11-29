@@ -189,12 +189,10 @@ func TestAgentSuiteValidates(t *testing.T) {
 func maximalResults() *results.File {
 	f := &results.File{Schema: results.Schema, Plugin: "p", Skill: "s"}
 	f.SetTrigger("anthropic/claude-fable-5", &results.TriggerEntry{
-		Header: results.Header{
-			Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
-			ToolVersion: "test", RanAt: "2026-06-12T10:00:00Z", Executed: true,
-			RunsPerQuery: 3, TimeoutSeconds: 120,
-			Pricing: &results.Pricing{InputPerMTok: new(10.0), OutputPerMTok: new(50.0)},
-		},
+		Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
+		ToolVersion: "test", RanAt: "2026-06-12T10:00:00Z", Executed: true,
+		RunsPerQuery: 3, TimeoutSeconds: 120,
+		Pricing: &results.Pricing{InputPerMTok: new(10.0), OutputPerMTok: new(50.0)},
 		Results: []results.TriggerResult{{
 			Query: "q", ShouldTrigger: true, Hits: new(3), Runs: new(3),
 			Passed: new(true), AvgRunSeconds: new(9.1),
@@ -218,8 +216,8 @@ func maximalResults() *results.File {
 	})
 	graded := []results.GradedAssertion{
 		{
-			Assertion: evalspec.Assertion{Type: "command", Run: "go test ./...", Requires: "go", ExpectExit: new(0)},
-			Text:      "command `go test ./...` exits 0", Passed: nil,
+			Type: "command", Run: "go test ./...", Requires: "go", ExpectExit: new(0),
+			Text: "command `go test ./...` exits 0", Passed: nil,
 			Evidence: "skipped: go not installed", Source: "assertion",
 		},
 		{

@@ -27,12 +27,12 @@ func TestDashboardSeedsPriorAndQueuedCases(t *testing.T) {
 	// Commit a prior run where q1 and e1 passed; q2 and e2 have no stored result.
 	f := &results.File{Schema: results.Schema, Plugin: "solo", Skill: "solo-skill"}
 	f.SetTrigger(m1.Key(), &results.TriggerEntry{
-		Header:  results.Header{Provider: "fake", Model: "m1", Executed: true},
+		Provider: "fake", Model: "m1", Executed: true,
 		Results: []results.TriggerResult{{Query: "q1", ShouldTrigger: true, Hits: new(3), Runs: new(3), Passed: new(true), AvgRunSeconds: new(1.5)}},
 		Summary: results.TriggerSummary{Total: 1},
 	})
 	f.SetEval(m1.Key(), &results.EvalEntry{
-		Header:  results.Header{Provider: "fake", Model: "m1", Executed: true},
+		Provider: "fake", Model: "m1", Executed: true,
 		Results: []results.EvalResult{{ID: "e1", Passed: new(true), Summary: &results.GradeSummary{Passed: 2, Total: 3, PassRate: new(1.0)}}},
 		Summary: results.EvalSummary{Passed: new(1), Total: 1},
 	})
@@ -96,7 +96,7 @@ func TestQueuedCaseShowsPriorUntilLive(t *testing.T) {
 	_, m1 := soloModels()
 	f := &results.File{Schema: results.Schema, Plugin: "solo", Skill: "solo-skill"}
 	f.SetTrigger(m1.Key(), &results.TriggerEntry{
-		Header:  results.Header{Provider: "fake", Model: "m1", Executed: true},
+		Provider: "fake", Model: "m1", Executed: true,
 		Results: []results.TriggerResult{{Query: "q1", ShouldTrigger: true, Hits: new(3), Runs: new(3), Passed: new(true), AvgRunSeconds: new(1.5)}},
 		Summary: results.TriggerSummary{Total: 1},
 	})
@@ -427,12 +427,12 @@ func TestDashboardMouseTabsAndFooter(t *testing.T) {
 	l := d.layout()
 
 	border := ansi.Strip(strings.Split(d.view(), "\n")[l.rollup.y0])
-	idx := strings.Index(border, "Regressions")
-	if idx < 0 {
+	before, _, ok := strings.Cut(border, "Regressions")
+	if !ok {
 		t.Fatalf("tab strip missing from the border row %q", border)
 	}
 	d.rollupScroll = 2
-	d.handleMouse(leftClick(ansi.StringWidth(border[:idx]), l.rollup.y0))
+	d.handleMouse(leftClick(ansi.StringWidth(before), l.rollup.y0))
 	if d.tab != tabRegressions || d.focus != paneRollup || d.rollupScroll != 0 {
 		t.Errorf("tab=%v focus=%v scroll=%d, want the Regressions tab focused with the scroll reset",
 			d.tab, d.focus, d.rollupScroll)

@@ -23,13 +23,12 @@ type Cursor struct {
 
 // NewCursor returns the builtin Cursor harness.
 func NewCursor() *Cursor {
-	return &Cursor{base: base{
+	return &Cursor{
 		id:        model.HarnessCursor,
 		name:      "Cursor",
 		clis:      []string{"agent", "cursor-agent"},
 		envKeys:   []string{"CURSOR_API_KEY"},
-		skillDirs: []string{filepath.Join(".cursor", "skills")},
-	}}
+		skillDirs: []string{filepath.Join(".cursor", "skills")}}
 }
 
 // cursorHomeRel is the workspace-relative fake $HOME evolve gives the cursor

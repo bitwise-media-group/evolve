@@ -141,20 +141,18 @@ func triggerOptions(t *testing.T, repo *layout.Repo, p fakeHarness) TriggerOptio
 	t.Helper()
 	sel := harness.Selection{Model: p.canonicalModel(), Harness: p}
 	return TriggerOptions{
-		Options: Options{
-			Repo:        repo,
-			Selected:    []harness.Selection{sel},
-			Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
-			CounterFor:  fakeCounterFor(p),
-			Runner:      fakeTriggerRunner{},
-			Timeout:     30 * time.Second,
-			Jobs:        2,
-			ToolVersion: "test",
-			Now:         func() time.Time { return time.Date(2026, 6, 11, 12, 0, 0, 0, time.UTC) },
-			Stdout:      os.Stderr,
-			Stderr:      os.Stderr,
-		},
-		Runs: 3,
+		Repo:        repo,
+		Selected:    []harness.Selection{sel},
+		Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
+		CounterFor:  fakeCounterFor(p),
+		Runner:      fakeTriggerRunner{},
+		Timeout:     30 * time.Second,
+		Jobs:        2,
+		ToolVersion: "test",
+		Now:         func() time.Time { return time.Date(2026, 6, 11, 12, 0, 0, 0, time.UTC) },
+		Stdout:      os.Stderr,
+		Stderr:      os.Stderr,
+		Runs:        3,
 	}
 }
 

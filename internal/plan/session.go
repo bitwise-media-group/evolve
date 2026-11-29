@@ -4,6 +4,8 @@
 package plan
 
 import (
+	"maps"
+
 	"github.com/bitwise-media-group/evolve/internal/harness"
 	"github.com/bitwise-media-group/evolve/internal/model"
 )
@@ -383,9 +385,7 @@ func (s *Session) selection() Selection {
 		Cases:  map[CaseRef]State{},
 		Needs:  map[string]map[CaseRef]bool{},
 	}
-	for cr, st := range s.cases {
-		sel.Cases[cr] = st
-	}
+	maps.Copy(sel.Cases, s.cases)
 	for _, mk := range s.enabledModelKeys() {
 		need := map[CaseRef]bool{}
 		for cr := range s.reasons[mk] {

@@ -39,12 +39,10 @@ func fixtureRepo(t *testing.T) *layout.Repo {
 
 	f := &results.File{Schema: results.Schema, Plugin: "solo", Skill: "solo-skill"}
 	f.SetTrigger("anthropic/claude-fable-5", &results.TriggerEntry{
-		Header: results.Header{
-			Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
-			ToolVersion: "test", RanAt: "2026-06-11T10:00:00Z", Executed: true,
-			RunsPerQuery: 3, TimeoutSeconds: 120,
-			Pricing: &results.Pricing{InputPerMTok: new(10.0), OutputPerMTok: new(50.0)},
-		},
+		Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
+		ToolVersion: "test", RanAt: "2026-06-11T10:00:00Z", Executed: true,
+		RunsPerQuery: 3, TimeoutSeconds: 120,
+		Pricing: &results.Pricing{InputPerMTok: new(10.0), OutputPerMTok: new(50.0)},
 		Results: []results.TriggerResult{
 			{
 				Query: "Write tests | with pipes", ShouldTrigger: true, Hits: new(3), Runs: new(3),
@@ -74,11 +72,9 @@ func fixtureRepo(t *testing.T) *layout.Repo {
 		},
 	})
 	f.SetTrigger("cursor/composer-2.5", &results.TriggerEntry{
-		Header: results.Header{
-			Provider: "cursor", Model: "composer-2.5", Display: "Cursor Composer 2.5",
-			ToolVersion: "test", RanAt: "2026-06-11T11:00:00Z", Executed: true,
-			RunsPerQuery: 3, TimeoutSeconds: 120, Pricing: nil,
-		},
+		Provider: "cursor", Model: "composer-2.5", Display: "Cursor Composer 2.5",
+		ToolVersion: "test", RanAt: "2026-06-11T11:00:00Z", Executed: true,
+		RunsPerQuery: 3, TimeoutSeconds: 120, Pricing: nil,
 		Results: []results.TriggerResult{
 			{
 				Query: "Write tests | with pipes", ShouldTrigger: true, Hits: new(2), Runs: new(3),
@@ -92,12 +88,10 @@ func fixtureRepo(t *testing.T) *layout.Repo {
 		Summary: results.TriggerSummary{Passed: new(2), Total: 2, AvgRunSeconds: new(12.7)},
 	})
 	f.SetTrigger("google/gemini-3.5-flash", &results.TriggerEntry{
-		Header: results.Header{
-			Provider: "google", Model: "gemini-3.5-flash", Display: "Gemini 3.5 Flash",
-			ToolVersion: "test", RanAt: "2026-06-11T09:00:00Z", Executed: false,
-			TimeoutSeconds: 120,
-			Pricing:        &results.Pricing{InputPerMTok: new(1.5), OutputPerMTok: new(9.0)},
-		},
+		Provider: "google", Model: "gemini-3.5-flash", Display: "Gemini 3.5 Flash",
+		ToolVersion: "test", RanAt: "2026-06-11T09:00:00Z", Executed: false,
+		TimeoutSeconds: 120,
+		Pricing:        &results.Pricing{InputPerMTok: new(1.5), OutputPerMTok: new(9.0)},
 		Results: []results.TriggerResult{
 			{
 				Query: "Write tests | with pipes", ShouldTrigger: true,
@@ -114,12 +108,10 @@ func fixtureRepo(t *testing.T) *layout.Repo {
 		},
 	})
 	f.SetEval("anthropic/claude-fable-5", &results.EvalEntry{
-		Header: results.Header{
-			Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
-			ToolVersion: "test", RanAt: "2026-06-11T12:00:00Z", Executed: true,
-			TimeoutSeconds: 600,
-			Pricing:        &results.Pricing{InputPerMTok: new(10.0), OutputPerMTok: new(50.0)},
-		},
+		Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
+		ToolVersion: "test", RanAt: "2026-06-11T12:00:00Z", Executed: true,
+		TimeoutSeconds: 600,
+		Pricing:        &results.Pricing{InputPerMTok: new(10.0), OutputPerMTok: new(50.0)},
 		Results: []results.EvalResult{{
 			ID: "basic", Passed: new(false),
 			Timing:   &results.Timing{ExecutorDurationSeconds: new(84.2)},
@@ -445,10 +437,8 @@ func staleEvalRepo(t *testing.T) *layout.Repo {
 
 	f := &results.File{Schema: results.Schema, Plugin: "solo", Skill: "solo-skill"}
 	f.SetEval("anthropic/claude-fable-5", &results.EvalEntry{
-		Header: results.Header{
-			Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
-			ToolVersion: "test", RanAt: "2026-06-11T10:00:00Z", Executed: true,
-		},
+		Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
+		ToolVersion: "test", RanAt: "2026-06-11T10:00:00Z", Executed: true,
 		Summary: results.EvalSummary{Passed: new(1), Failed: new(0), Total: 1, PassRate: new(1.0)},
 		// A non-empty SpecHash that cannot match the freshly hashed authored eval.
 		Results: []results.EvalResult{{ID: "basic", Passed: new(true), SpecHash: "stale-does-not-match"}},
@@ -516,10 +506,8 @@ func staleExcludedModelRepo(t *testing.T) *layout.Repo {
 
 	f := &results.File{Schema: results.Schema, Plugin: "solo", Skill: "solo-skill"}
 	f.SetEval("anthropic/claude-haiku-4-5", &results.EvalEntry{
-		Header: results.Header{
-			Provider: "anthropic", Model: "claude-haiku-4-5", Display: "Claude Haiku 4.5",
-			ToolVersion: "test", RanAt: "2026-06-11T10:00:00Z", Executed: true,
-		},
+		Provider: "anthropic", Model: "claude-haiku-4-5", Display: "Claude Haiku 4.5",
+		ToolVersion: "test", RanAt: "2026-06-11T10:00:00Z", Executed: true,
 		Summary: results.EvalSummary{Passed: new(1), Failed: new(0), Total: 1, PassRate: new(1.0)},
 		// A non-empty SpecHash that cannot match the freshly hashed authored eval.
 		Results: []results.EvalResult{{ID: "basic", Passed: new(true), SpecHash: "stale-does-not-match"}},
@@ -756,11 +744,10 @@ func multiSkillRepo(t *testing.T) *layout.Repo {
 	}
 
 	mk := func(modelID string, queries ...string) *results.TriggerEntry {
-		e := &results.TriggerEntry{Header: results.Header{
+		e := &results.TriggerEntry{
 			Provider: "anthropic", Model: modelID, Display: modelID,
 			ToolVersion: "test", RanAt: "2026-06-11T10:00:00Z", Executed: true,
-			RunsPerQuery: 3, TimeoutSeconds: 120,
-		}}
+			RunsPerQuery: 3, TimeoutSeconds: 120}
 		for _, q := range queries {
 			e.Results = append(e.Results, results.TriggerResult{
 				Query: q, ShouldTrigger: true, Hits: new(3), Runs: new(3),
@@ -918,10 +905,8 @@ func agentReportRepo(t *testing.T) *layout.Repo {
 		id := map[string]string{"support": "refund", "billing": "invoice"}[agent]
 		f := &results.File{Schema: results.Schema, Plugin: layout.AgentsGroup, Skill: agent}
 		f.SetEval("ag-ui/local", &results.EvalEntry{
-			Header: results.Header{
-				Provider: "ag-ui", Model: "local", Display: "Local", Harness: "ag-ui",
-				ToolVersion: "test", RanAt: "2026-10-14T10:00:00Z", Executed: true, TimeoutSeconds: 600,
-			},
+			Provider: "ag-ui", Model: "local", Display: "Local", Harness: "ag-ui",
+			ToolVersion: "test", RanAt: "2026-10-14T10:00:00Z", Executed: true, TimeoutSeconds: 600,
 			Results: []results.EvalResult{{
 				ID: id, Passed: new(true), Timing: &results.Timing{ExecutorDurationSeconds: new(3.0)},
 				Measured:     &results.Measured{InputTokens: new(400), OutputTokens: new(100)},

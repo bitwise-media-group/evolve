@@ -21,13 +21,12 @@ type Codex struct {
 
 // NewCodex returns the builtin Codex harness.
 func NewCodex() *Codex {
-	return &Codex{base: base{
+	return &Codex{
 		id:        model.HarnessCodex,
 		name:      "OpenAI Codex",
 		clis:      []string{"codex"},
 		envKeys:   []string{"EVOLVE_OPENAI_API_KEY", "OPENAI_API_KEY"},
-		skillDirs: []string{filepath.Join(".agents", "skills")},
-	}}
+		skillDirs: []string{filepath.Join(".agents", "skills")}}
 }
 
 // codexHomeRel is the workspace-relative CODEX_HOME evolve gives the codex

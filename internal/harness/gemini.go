@@ -21,13 +21,12 @@ type Gemini struct {
 
 // NewGemini returns the builtin Gemini harness.
 func NewGemini() *Gemini {
-	return &Gemini{base: base{
+	return &Gemini{
 		id:        model.HarnessGemini,
 		name:      "Gemini CLI",
 		clis:      []string{"gemini"},
 		envKeys:   []string{"EVOLVE_GOOGLE_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY"},
-		skillDirs: []string{filepath.Join(".gemini", "skills")},
-	}}
+		skillDirs: []string{filepath.Join(".gemini", "skills")}}
 }
 
 // geminiHomeRel is the workspace-relative fake $HOME evolve gives the gemini

@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"mime"
 	"net/http"
 	"net/url"
@@ -376,9 +377,7 @@ func mergeProps(base, over json.RawMessage) (json.RawMessage, error) {
 	if json.Unmarshal(base, &b) != nil || json.Unmarshal(over, &o) != nil || b == nil || o == nil {
 		return over, nil
 	}
-	for k, v := range o {
-		b[k] = v
-	}
+	maps.Copy(b, o)
 	merged, err := json.Marshal(b)
 	if err != nil {
 		return nil, fmt.Errorf("merging forwardedProps: %w", err)
@@ -470,8 +469,7 @@ func (c *conversation) reject(run *Run, err error) error {
 // unwrapURL drops the URL net/http prefixes to its errors: an endpoint URL
 // may carry an expanded secret, and transcripts never record one.
 func unwrapURL(err error) error {
-	var ue *url.Error
-	if errors.As(err, &ue) {
+	if ue, ok := errors.AsType[*url.Error](err); ok {
 		return ue.Err
 	}
 	return err

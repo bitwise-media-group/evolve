@@ -192,11 +192,11 @@ func TestStaleTiers(t *testing.T) {
 	fileWith := func(query, triggerContent, triggerSpec, evalID, evalContent, evalSpec string) *results.File {
 		f := &results.File{Schema: results.Schema, Plugin: "solo", Skill: "solo-skill"}
 		f.SetTrigger("anthropic/claude-fable-5", &results.TriggerEntry{
-			Header:  results.Header{Provider: "anthropic", Model: "claude-fable-5", ContentHash: triggerContent},
+			Provider: "anthropic", Model: "claude-fable-5", ContentHash: triggerContent,
 			Results: []results.TriggerResult{{Query: query, SpecHash: triggerSpec}},
 		})
 		f.SetEval("anthropic/claude-fable-5", &results.EvalEntry{
-			Header:  results.Header{Provider: "anthropic", Model: "claude-fable-5", ContentHash: evalContent},
+			Provider: "anthropic", Model: "claude-fable-5", ContentHash: evalContent,
 			Results: []results.EvalResult{{ID: evalID, SpecHash: evalSpec}},
 		})
 		return f

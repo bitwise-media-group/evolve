@@ -83,19 +83,17 @@ func TestSweepInterleavesTiersPerSkill(t *testing.T) {
 	p := &countingTriggerProvider{fakeTriggerProvider{priced: true}}
 	rep := &recReporter{}
 	opts := SweepOptions{
-		Options: Options{
-			Repo:        repo,
-			Selected:    []harness.Selection{{Model: p.canonicalModel(), Harness: p}},
-			Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
-			Timeout:     30 * time.Second,
-			Jobs:        2,
-			CountOnly:   true, // exercise ordering without spawning agents
-			ToolVersion: "test",
-			Now:         func() time.Time { return time.Date(2026, 6, 11, 12, 0, 0, 0, time.UTC) },
-			Reporter:    rep,
-		},
-		Tiers: plan.Tiers{Triggers: true, Evals: true},
-		Runs:  1,
+		Repo:        repo,
+		Selected:    []harness.Selection{{Model: p.canonicalModel(), Harness: p}},
+		Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
+		Timeout:     30 * time.Second,
+		Jobs:        2,
+		CountOnly:   true, // exercise ordering without spawning agents
+		ToolVersion: "test",
+		Now:         func() time.Time { return time.Date(2026, 6, 11, 12, 0, 0, 0, time.UTC) },
+		Reporter:    rep,
+		Tiers:       plan.Tiers{Triggers: true, Evals: true},
+		Runs:        1,
 	}
 	if _, err := Sweep(context.Background(), opts); err != nil {
 		t.Fatal(err)
@@ -120,19 +118,17 @@ func TestSweepRefusesNewerSchema(t *testing.T) {
 	path, content := seedNewerSchema(t, repo.Root, "a-skill")
 	p := &countingTriggerProvider{fakeTriggerProvider{priced: true}}
 	opts := SweepOptions{
-		Options: Options{
-			Repo:        repo,
-			Selected:    []harness.Selection{{Model: p.canonicalModel(), Harness: p}},
-			Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
-			Timeout:     30 * time.Second,
-			Jobs:        2,
-			CountOnly:   true,
-			ToolVersion: "test",
-			Now:         func() time.Time { return time.Date(2026, 6, 11, 12, 0, 0, 0, time.UTC) },
-			Reporter:    &recReporter{},
-		},
-		Tiers: plan.Tiers{Triggers: true, Evals: true},
-		Runs:  1,
+		Repo:        repo,
+		Selected:    []harness.Selection{{Model: p.canonicalModel(), Harness: p}},
+		Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
+		Timeout:     30 * time.Second,
+		Jobs:        2,
+		CountOnly:   true,
+		ToolVersion: "test",
+		Now:         func() time.Time { return time.Date(2026, 6, 11, 12, 0, 0, 0, time.UTC) },
+		Reporter:    &recReporter{},
+		Tiers:       plan.Tiers{Triggers: true, Evals: true},
+		Runs:        1,
 	}
 	if _, err := Sweep(context.Background(), opts); !errors.Is(err, results.ErrSchemaTooNew) {
 		t.Fatalf("err = %v, want ErrSchemaTooNew", err)

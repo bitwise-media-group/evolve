@@ -854,8 +854,8 @@ func (d *dashboardModel) clampExecCursor() {
 
 // execLogIndex finds the Runs-log row for a (unit, case) pair, newest first.
 func (d dashboardModel) execLogIndex(ref plan.UnitRef, label string) int {
-	for i := len(d.execLog) - 1; i >= 0; i-- {
-		if d.execLog[i].ref == ref && d.execLog[i].label == label {
+	for i, v := range slices.Backward(d.execLog) {
+		if v.ref == ref && v.label == label {
 			return i
 		}
 	}

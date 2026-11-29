@@ -235,20 +235,18 @@ func firstEvalResult(t *testing.T, repo *layout.Repo) results.EvalResult {
 func evalOptions(t *testing.T, repo *layout.Repo, p fakeHarness) EvalOptions {
 	t.Helper()
 	return EvalOptions{
-		Options: Options{
-			Repo:        repo,
-			Selected:    []harness.Selection{{Model: p.canonicalModel(), Harness: p}},
-			Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
-			CounterFor:  fakeCounterFor(p),
-			Runner:      &fakeEvalRunner{},
-			Timeout:     30 * time.Second,
-			Jobs:        2,
-			ToolVersion: "test",
-			Now:         func() time.Time { return time.Date(2026, 6, 11, 12, 0, 0, 0, time.UTC) },
-			Stdout:      os.Stderr,
-			Stderr:      os.Stderr,
-		},
-		Judge: passingJudge{},
+		Repo:        repo,
+		Selected:    []harness.Selection{{Model: p.canonicalModel(), Harness: p}},
+		Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
+		CounterFor:  fakeCounterFor(p),
+		Runner:      &fakeEvalRunner{},
+		Timeout:     30 * time.Second,
+		Jobs:        2,
+		ToolVersion: "test",
+		Now:         func() time.Time { return time.Date(2026, 6, 11, 12, 0, 0, 0, time.UTC) },
+		Stdout:      os.Stderr,
+		Stderr:      os.Stderr,
+		Judge:       passingJudge{},
 	}
 }
 
@@ -319,7 +317,7 @@ func TestEvalsToolCallReporting(t *testing.T) {
 	// metrics are recorded.
 	repo := evalRepoWithToolCall(t)
 	rp := &toolReportingProvider{
-		fakeEvalProvider: fakeEvalProvider{reportsUsage: true},
+		reportsUsage: true,
 		calls: []model.ToolCall{
 			{Name: "Write", Input: json.RawMessage(`{"file_path":"created.txt"}`)},
 			{Name: "Write", Input: json.RawMessage(`{"file_path":"other.txt"}`)},

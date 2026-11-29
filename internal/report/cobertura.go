@@ -92,10 +92,7 @@ func renderCoberturaXML(cov []SkillCoverage, timestamp int64) []byte {
 			pkg = &coberturaPackage{Name: sc.Plugin, BranchRate: "0", Complexity: "0"}
 			byPlugin[sc.Plugin] = pkg
 		}
-		n := sc.Lines
-		if n < 1 {
-			n = 1
-		}
+		n := max(sc.Lines, 1)
 		hits := 0
 		if sc.Covered {
 			hits = 1

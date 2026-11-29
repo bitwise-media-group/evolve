@@ -15,7 +15,7 @@ func TestLoadPriorMetrics(t *testing.T) {
 	dir := t.TempDir()
 	f := &results.File{Schema: results.Schema, Plugin: "p", Skill: "s"}
 	f.SetEval("fake/m1", &results.EvalEntry{
-		Header:  results.Header{Provider: "fake", Model: "m1", Executed: true},
+		Provider: "fake", Model: "m1", Executed: true,
 		Results: []results.EvalResult{{ID: "e1", Passed: new(true), Summary: &results.GradeSummary{PassRate: new(1.0)}}},
 		Summary: results.EvalSummary{Passed: new(1), Total: 1},
 		Baseline: &results.EvalSnapshot{
@@ -24,7 +24,7 @@ func TestLoadPriorMetrics(t *testing.T) {
 		},
 	})
 	f.SetTrigger("fake/m1", &results.TriggerEntry{
-		Header:  results.Header{Provider: "fake", Model: "m1", Executed: true},
+		Provider: "fake", Model: "m1", Executed: true,
 		Results: []results.TriggerResult{{Query: "q1", Hits: new(2), Runs: new(3)}},
 		Summary: results.TriggerSummary{Total: 1},
 	})

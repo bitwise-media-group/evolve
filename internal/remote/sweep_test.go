@@ -66,13 +66,11 @@ func sweepRepo(t *testing.T, skills ...string) (*layout.Repo, string) {
 
 func sweepOptions(repo *layout.Repo, c *Client, rep run.Reporter) SweepOptions {
 	return SweepOptions{
-		Options: run.Options{
-			Repo:     repo,
-			Selected: []harness.Selection{{Model: fakeSweepModel(), Harness: fakeSweepHarness{}}},
-			Reporter: rep,
-			Stdout:   os.Stderr,
-			Stderr:   os.Stderr,
-		},
+		Repo:          repo,
+		Selected:      []harness.Selection{{Model: fakeSweepModel(), Harness: fakeSweepHarness{}}},
+		Reporter:      rep,
+		Stdout:        os.Stderr,
+		Stderr:        os.Stderr,
 		Client:        c,
 		Tiers:         plan.Tiers{Evals: true},
 		Runs:          2,
@@ -91,7 +89,7 @@ func TestSweepEndToEnd(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	prior.SetEval("fake/model-1", &results.EvalEntry{Header: results.Header{Model: "model-1", RanAt: "2026-01-01T00:00:00Z"}})
+	prior.SetEval("fake/model-1", &results.EvalEntry{Model: "model-1", RanAt: "2026-01-01T00:00:00Z"})
 	if _, err := prior.SaveDir(resultsDir, "json"); err != nil {
 		t.Fatal(err)
 	}
@@ -99,7 +97,7 @@ func TestSweepEndToEnd(t *testing.T) {
 	// The settled unit hands back a real eval entry to land.
 	pass := true
 	entry, err := json.Marshal(&results.EvalEntry{
-		Header:  results.Header{Model: "model-1", Executed: true, RanAt: "2026-08-12T00:00:00Z"},
+		Model: "model-1", Executed: true, RanAt: "2026-08-12T00:00:00Z",
 		Results: []results.EvalResult{{ID: "e1", Passed: &pass}},
 		Summary: results.EvalSummary{Total: 1},
 	})

@@ -68,7 +68,7 @@ func TestTriggerCaseDeltaRate(t *testing.T) {
 
 func TestSnapshotEval(t *testing.T) {
 	e := &EvalEntry{
-		Header: Header{Executed: true, RanAt: "2026-06-11T00:00:00Z"},
+		Executed: true, RanAt: "2026-06-11T00:00:00Z",
 		Results: []EvalResult{
 			{ID: "a", Passed: new(true), Summary: &GradeSummary{PassRate: new(1.0)},
 				Timing:       &Timing{ExecutorDurationSeconds: new(12.0)},
@@ -93,7 +93,7 @@ func TestSnapshotEval(t *testing.T) {
 		t.Errorf("case b = %+v, want errored", b)
 	}
 	// An unexecuted entry has nothing meaningful to compare against.
-	if SnapshotEval(&EvalEntry{Header: Header{Executed: false}}) != nil {
+	if SnapshotEval(&EvalEntry{Executed: false}) != nil {
 		t.Error("an unexecuted entry must snapshot to nil")
 	}
 }

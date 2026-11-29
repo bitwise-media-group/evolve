@@ -20,13 +20,11 @@ func sample() *File {
 	npassed := 1
 	f := &File{Schema: Schema, Plugin: "golang", Skill: "go-testing"}
 	f.SetTrigger("anthropic/claude-fable-5", &TriggerEntry{
-		Header: Header{
-			Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
-			ToolVersion: "0.1.0", RanAt: "2026-06-11T14:02:09Z", Executed: true,
-			ContentHash:  "frontmatterhash",
-			RunsPerQuery: 3, TimeoutSeconds: 120,
-			Pricing: &Pricing{InputPerMTok: &price, OutputPerMTok: &out},
-		},
+		Provider: "anthropic", Model: "claude-fable-5", Display: "Claude Fable 5",
+		ToolVersion: "0.1.0", RanAt: "2026-06-11T14:02:09Z", Executed: true,
+		ContentHash:  "frontmatterhash",
+		RunsPerQuery: 3, TimeoutSeconds: 120,
+		Pricing: &Pricing{InputPerMTok: &price, OutputPerMTok: &out},
 		Results: []TriggerResult{{
 			Query: "Write tests", ShouldTrigger: true,
 			Hits: &hits, Runs: &runs, Passed: &passed, AvgRunSeconds: &avg,
@@ -39,11 +37,9 @@ func sample() *File {
 	// A cursor-style entry: no pricing, no estimates.
 	chits, cruns, cpassed := 2, 3, true
 	f.SetTrigger("cursor/composer-2.5", &TriggerEntry{
-		Header: Header{
-			Provider: "cursor", Model: "composer-2.5", Display: "Cursor Composer 2.5",
-			ToolVersion: "0.1.0", RanAt: "2026-06-11T15:11:40Z", Executed: true,
-			RunsPerQuery: 3, TimeoutSeconds: 120, Pricing: nil,
-		},
+		Provider: "cursor", Model: "composer-2.5", Display: "Cursor Composer 2.5",
+		ToolVersion: "0.1.0", RanAt: "2026-06-11T15:11:40Z", Executed: true,
+		RunsPerQuery: 3, TimeoutSeconds: 120, Pricing: nil,
 		Results: []TriggerResult{{
 			Query: "Write tests", ShouldTrigger: true,
 			Hits: &chits, Runs: &cruns, Passed: &cpassed,
@@ -252,7 +248,7 @@ func TestGradedAssertionFlattens(t *testing.T) {
 		Source: "assertion",
 	}}
 	f.SetEval("anthropic/claude-fable-5", &EvalEntry{
-		Header: Header{Provider: "anthropic", Model: "claude-fable-5", TimeoutSeconds: 600},
+		Provider: "anthropic", Model: "claude-fable-5", TimeoutSeconds: 600,
 		Results: []EvalResult{{
 			ID: "c1", Passed: new(true),
 			Expectations: graded,
@@ -286,7 +282,7 @@ func TestRuntimeErrorSerialization(t *testing.T) {
 	f := &File{Schema: Schema, Plugin: "p", Skill: "s"}
 	errored := 1
 	f.SetEval("anthropic/claude-fable-5", &EvalEntry{
-		Header:  Header{Provider: "anthropic", Model: "claude-fable-5", TimeoutSeconds: 600, Executed: true},
+		Provider: "anthropic", Model: "claude-fable-5", TimeoutSeconds: 600, Executed: true,
 		Results: []EvalResult{{ID: "c1", RuntimeError: "empty CLI output"}}, // Passed stays nil
 		Summary: EvalSummary{Total: 1, Errored: &errored},
 	})

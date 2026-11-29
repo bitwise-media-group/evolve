@@ -4,7 +4,6 @@
 package web
 
 import (
-	"context"
 	"testing"
 	"time"
 
@@ -39,8 +38,7 @@ func TestWatchPublishesOnChange(t *testing.T) {
 	s := NewServer(repo, "v1", nil)
 	ch := s.broker.subscribe()
 
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
+	ctx := t.Context()
 	go s.Watch(ctx, 10*time.Millisecond)
 
 	// Let Watch capture its baseline fingerprint before mutating.

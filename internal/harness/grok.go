@@ -202,7 +202,7 @@ type Grok struct {
 
 // NewGrok returns the builtin Grok harness.
 func NewGrok() *Grok {
-	return &Grok{base: base{
+	return &Grok{
 		id:   model.HarnessGrok,
 		name: "Grok",
 		clis: []string{"grok"},
@@ -211,8 +211,7 @@ func NewGrok() *Grok {
 		// and what the xAI token-counting client uses; doctor may report them
 		// unset when only browser auth is configured.
 		envKeys:   []string{"EVOLVE_XAI_API_KEY", "XAI_API_KEY"},
-		skillDirs: []string{filepath.Join(".grok", "skills")},
-	}}
+		skillDirs: []string{filepath.Join(".grok", "skills")}}
 }
 
 // appendAllowRules expands a Claude-style tool grammar into repeated --allow
@@ -685,7 +684,7 @@ func parseGrokResult(stdout []byte) (grokResult, bool) {
 	// Fall back to the last meaningful event in a streaming-json stream.
 	var last grokResult
 	found := false
-	for _, line := range bytes.Split(stdout, []byte{'\n'}) {
+	for line := range bytes.SplitSeq(stdout, []byte{'\n'}) {
 		line = bytes.TrimSpace(line)
 		if len(line) == 0 {
 			continue

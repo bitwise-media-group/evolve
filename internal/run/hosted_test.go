@@ -130,23 +130,21 @@ func hostedOptions(t *testing.T, repo *layout.Repo, f *fakeConverse) EvalOptions
 		t.Fatal("no ag-ui harness")
 	}
 	return EvalOptions{
-		Options: Options{
-			Repo:        repo,
-			Selected:    []harness.Selection{sel},
-			Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
-			Runner:      &fakeEvalRunner{},
-			Timeout:     30 * time.Second,
-			Jobs:        2,
-			MaxTurns:    20,
-			Baseline:    true, // on by default; agents must never run one
-			ToolVersion: "test",
-			Now:         func() time.Time { return time.Date(2026, 10, 14, 12, 0, 0, 0, time.UTC) },
-			Stdout:      os.Stderr,
-			Stderr:      os.Stderr,
-			Agents:      map[string]map[string]agui.Endpoint{"support": {"local": {URL: "http://agent.test/"}}},
-			Converse:    f.converse,
-		},
-		Judge: passingJudge{},
+		Repo:        repo,
+		Selected:    []harness.Selection{sel},
+		Counter:     tokencount.New(filepath.Join(t.TempDir(), "c.json"), os.Stderr),
+		Runner:      &fakeEvalRunner{},
+		Timeout:     30 * time.Second,
+		Jobs:        2,
+		MaxTurns:    20,
+		Baseline:    true, // on by default; agents must never run one
+		ToolVersion: "test",
+		Now:         func() time.Time { return time.Date(2026, 10, 14, 12, 0, 0, 0, time.UTC) },
+		Stdout:      os.Stderr,
+		Stderr:      os.Stderr,
+		Agents:      map[string]map[string]agui.Endpoint{"support": {"local": {URL: "http://agent.test/"}}},
+		Converse:    f.converse,
+		Judge:       passingJudge{},
 	}
 }
 

@@ -47,7 +47,7 @@ func coverageRepo(t *testing.T) (*layout.Repo, string) {
 	}
 	file := &results.File{Schema: results.Schema, Plugin: "solo", Skill: "solo-skill"}
 	file.SetEval("anthropic/m1", &results.EvalEntry{
-		Header:  results.Header{Provider: "anthropic", ContentHash: content},
+		Provider: "anthropic", ContentHash: content,
 		Results: []results.EvalResult{{ID: ef.Evals[0].ID, Passed: new(true), SpecHash: evalFingerprint(ef.Evals[0])}},
 	})
 	if _, err := file.SaveDir(resultsDir, "json"); err != nil {

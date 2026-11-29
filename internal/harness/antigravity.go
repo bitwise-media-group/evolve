@@ -31,7 +31,7 @@ type Antigravity struct {
 
 // NewAntigravity returns the builtin Antigravity harness.
 func NewAntigravity() *Antigravity {
-	return &Antigravity{base: base{
+	return &Antigravity{
 		id:   model.HarnessAntigravity,
 		name: "Antigravity",
 		// The CLI binary is `agy` (verified against agy --help, v1.0.9). The
@@ -43,8 +43,7 @@ func NewAntigravity() *Antigravity {
 		// These keys are a best-effort fallback in case agy honors them.
 		// TODO(verify): does agy read any API-key env var at all?
 		envKeys:   []string{"EVOLVE_ANTIGRAVITY_API_KEY", "ANTIGRAVITY_API_KEY"},
-		skillDirs: []string{filepath.Join(".antigravity", "skills")},
-	}}
+		skillDirs: []string{filepath.Join(".antigravity", "skills")}}
 }
 
 // TriggerSpec builds the headless invocation. --dangerously-skip-permissions

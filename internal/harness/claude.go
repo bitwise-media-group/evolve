@@ -31,7 +31,7 @@ type Claude struct {
 
 // NewClaude returns the builtin Claude Code harness.
 func NewClaude() *Claude {
-	return &Claude{base: base{
+	return &Claude{
 		id:   model.HarnessClaude,
 		name: "Claude Code",
 		clis: []string{"claude"},
@@ -41,8 +41,7 @@ func NewClaude() *Claude {
 			"EVOLVE_ANTHROPIC_API_KEY", "EVOLVE_CLAUDE_CODE_OAUTH_TOKEN",
 			"ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_AUTH_TOKEN",
 		},
-		skillDirs: []string{filepath.Join(".claude", "skills")},
-	}}
+		skillDirs: []string{filepath.Join(".claude", "skills")}}
 }
 
 // claudeSandboxOff disables Claude Code's own Bash-tool OS sandbox via an inline
@@ -257,7 +256,7 @@ type claudeEvent struct {
 // ParseEvalOutput, ParseToolCalls, and RuntimeError each project from it.
 func scanEvents(stdout []byte) (result claudeEvent, found bool, tools []model.ToolCall, rateLimit *claudeRateLimit) {
 	byID := map[string]int{}
-	for _, line := range bytes.Split(stdout, []byte{'\n'}) {
+	for line := range bytes.SplitSeq(stdout, []byte{'\n'}) {
 		if len(bytes.TrimSpace(line)) == 0 {
 			continue
 		}
@@ -455,15 +454,13 @@ func (c *Claude) ListOfferedModels(ctx context.Context, probe ProbeExec) ([]stri
 	names := make([]string, len(aliases))
 	var wg sync.WaitGroup
 	for i, alias := range aliases {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			out, err := probe(ctx, claudeProbeSpec(alias), nil)
 			if err != nil {
 				return
 			}
 			names[i] = parseClaudeCurrentModel(out)
-		}()
+		})
 	}
 	wg.Wait()
 

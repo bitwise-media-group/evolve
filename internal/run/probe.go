@@ -45,9 +45,7 @@ func ProbeOfferedModels(ctx context.Context, r *runner.Exec, harnesses []harness
 		if _, onPath := harness.Available(h); !onPath {
 			continue
 		}
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			offered, err := lister.ListOfferedModels(ctx, probeExec(r, h, timeout))
 			if err != nil || len(offered) == 0 {
 				slog.DebugContext(ctx, "offered-models probe yielded nothing",
@@ -57,7 +55,7 @@ func ProbeOfferedModels(ctx context.Context, r *runner.Exec, harnesses []harness
 			mu.Lock()
 			out[h.ID()] = offered
 			mu.Unlock()
-		}()
+		})
 	}
 	wg.Wait()
 	return out

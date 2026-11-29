@@ -189,7 +189,7 @@ func commitAllPass(t *testing.T, cat []plan.SkillCatalog, key string) plan.Prior
 	t.Helper()
 	f := &results.File{Schema: results.Schema, Plugin: "solo", Skill: "solo-skill"}
 	f.SetTrigger(key, &results.TriggerEntry{
-		Header: results.Header{Provider: "fake", Model: "m1", Executed: true},
+		Provider: "fake", Model: "m1", Executed: true,
 		Results: []results.TriggerResult{
 			{Query: "q1", ShouldTrigger: true, Hits: new(3), Runs: new(3), Passed: new(true), AvgRunSeconds: new(1.5)},
 			{Query: "q2", ShouldTrigger: false, Hits: new(0), Runs: new(3), Passed: new(true), AvgRunSeconds: new(1.5)},
@@ -197,7 +197,7 @@ func commitAllPass(t *testing.T, cat []plan.SkillCatalog, key string) plan.Prior
 		Summary: results.TriggerSummary{Total: 2},
 	})
 	f.SetEval(key, &results.EvalEntry{
-		Header: results.Header{Provider: "fake", Model: "m1", Executed: true},
+		Provider: "fake", Model: "m1", Executed: true,
 		Results: []results.EvalResult{
 			{ID: "e1", Passed: new(true), Summary: &results.GradeSummary{Passed: 3, Total: 3, PassRate: new(1.0)}},
 			{ID: "e2", Passed: new(true), Summary: &results.GradeSummary{Passed: 2, Total: 2, PassRate: new(1.0)}},
