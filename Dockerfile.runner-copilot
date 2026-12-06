@@ -19,11 +19,11 @@ RUN apk add --no-cache ca-certificates-bundle curl
 # full tag is pinned (not the bare version) because Renovate resolves the
 # asset digest by release tag.
 # renovate: datasource=github-release-attachments depName=github/copilot-cli
-ARG COPILOT_AMD64_RELEASE=v1.0.119
-ARG COPILOT_AMD64_SHA256=196e9265e0cc37308c99b9286244833bdc82db572284595b2ff08969fa745fce
+ARG COPILOT_AMD64_RELEASE=v1.0.120
+ARG COPILOT_AMD64_SHA256=f23515e7dca3b8c7f7a19836e24f73621b359eff0cb18218d998a07b6fceb96f
 # renovate: datasource=github-release-attachments depName=github/copilot-cli
-ARG COPILOT_ARM64_RELEASE=v1.0.119
-ARG COPILOT_ARM64_SHA256=e4559593be2846f894187ad960c31198816273307c3a8a7cd7800452efced5df
+ARG COPILOT_ARM64_RELEASE=v1.0.120
+ARG COPILOT_ARM64_SHA256=27e4f000935178f7e1fe5ac0fd226ff6000c307a427d3d66a933dd49e1ceb886
 
 ARG TARGETARCH
 # hadolint ignore=DL4006
