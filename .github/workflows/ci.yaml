@@ -25,4 +25,4 @@ permissions:
 
 jobs:
   ci:
-    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@8227860743622e23d8ed2bc059841bedac2e668f # v8.5.0
+    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@c80b263c992374085ef31221ccaeddd765bf9445 # v8.5.1

@@ -25,6 +25,6 @@ permissions:
 
 jobs:
   notice:
-    uses: bitwise-media-group/github-workflows/.github/workflows/merge-notice.yaml@8227860743622e23d8ed2bc059841bedac2e668f # v8.5.0
+    uses: bitwise-media-group/github-workflows/.github/workflows/merge-notice.yaml@c80b263c992374085ef31221ccaeddd765bf9445 # v8.5.1
     with:
       pr-number: ${{ github.event.pull_request.number }}
