@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.8.7](https://github.com/bitwise-media-group/evolve/compare/v0.8.6...v0.8.7) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update bitwise-media-group/github-workflows action to v8.4.0 ([#490](https://github.com/bitwise-media-group/evolve/issues/490)) ([8e57dcb](https://github.com/bitwise-media-group/evolve/commit/8e57dcb06612ac17e1ff7271ccf8efa4b332f6bf))
+* **deps:** update bitwise-media-group/github-workflows action to v8.5.0 ([#543](https://github.com/bitwise-media-group/evolve/issues/543)) ([37d39c3](https://github.com/bitwise-media-group/evolve/commit/37d39c3ede5cadf5526eda77f38df01f108158ea))
+* **deps:** update bitwise-media-group/github-workflows action to v8.5.1 ([#584](https://github.com/bitwise-media-group/evolve/issues/584)) ([9dd2f85](https://github.com/bitwise-media-group/evolve/commit/9dd2f850bf74980c2c7afe12777abb04e8d5b395))
+* **deps:** update github.com/tailscale/hujson digest to cb690bb ([#558](https://github.com/bitwise-media-group/evolve/issues/558)) ([6a0f9e6](https://github.com/bitwise-media-group/evolve/commit/6a0f9e6a181a352d0a4df2d1b8cfd3d646d6324f))
+* **deps:** update module charm.land/bubbles/v2 to v2.2.2 ([#523](https://github.com/bitwise-media-group/evolve/issues/523)) ([fbd42e3](https://github.com/bitwise-media-group/evolve/commit/fbd42e378f1e3725c50a569dae143f0f915cad8a))
+* **deps:** update module charm.land/bubbletea/v2 to v2.1.2 ([#517](https://github.com/bitwise-media-group/evolve/issues/517)) ([e565a15](https://github.com/bitwise-media-group/evolve/commit/e565a1528d890cf8e2002d66970ddec91f1bf7e5))
+* **deps:** update module charm.land/bubbletea/v2 to v2.1.3 ([#547](https://github.com/bitwise-media-group/evolve/issues/547)) ([33aa344](https://github.com/bitwise-media-group/evolve/commit/33aa344a58c70a115f0efd1d7a943715f5cecd3d))
+* **deps:** update module charm.land/bubbletea/v2 to v2.2.0 ([#554](https://github.com/bitwise-media-group/evolve/issues/554)) ([5f16e83](https://github.com/bitwise-media-group/evolve/commit/5f16e83e8491ea139b2fd024ce9aa8d91a9088b4))
+* **deps:** update module charm.land/lipgloss/v2 to v2.1.1 ([#500](https://github.com/bitwise-media-group/evolve/issues/500)) ([5f42021](https://github.com/bitwise-media-group/evolve/commit/5f4202151e324a49b69b063e4658f72bc5b02fe7))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.11.10 ([#518](https://github.com/bitwise-media-group/evolve/issues/518)) ([5974c32](https://github.com/bitwise-media-group/evolve/commit/5974c3219dad8f8752fdbc08e89526e069e0d292))
+* **deps:** update module github.com/coreos/go-oidc/v3 to v3.22.0 ([#572](https://github.com/bitwise-media-group/evolve/issues/572)) ([ecee330](https://github.com/bitwise-media-group/evolve/commit/ecee3302a936cb79d038f13d499365cde4fd1649))
+* **deps:** update opentelemetry-go monorepo to v1.48.0 ([#573](https://github.com/bitwise-media-group/evolve/issues/573)) ([7157366](https://github.com/bitwise-media-group/evolve/commit/7157366bcdf7ce60e9a8264aaf667b982e3001df))
+
 ## [0.8.6](https://github.com/bitwise-media-group/evolve/compare/v0.8.5...v0.8.6) (2026-11-16)
 
 
