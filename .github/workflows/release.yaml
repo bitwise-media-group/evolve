@@ -42,7 +42,7 @@ permissions: {}
 
 jobs:
   release:
-    uses: bitwise-media-group/github-workflows/.github/workflows/release.yaml@8227860743622e23d8ed2bc059841bedac2e668f # v8.5.0
+    uses: bitwise-media-group/github-workflows/.github/workflows/release.yaml@c80b263c992374085ef31221ccaeddd765bf9445 # v8.5.1
     # ceiling for the reusable workflow's release-please + goreleaser + docs jobs.
     # GitHub resolves a reusable workflow's permissions as the union of every job and
     # ignores `if:`, so the caller must grant the goreleaser job's id-token /
