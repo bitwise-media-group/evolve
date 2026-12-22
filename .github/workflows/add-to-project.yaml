@@ -33,7 +33,7 @@ permissions: {}
 
 jobs:
   add:
-    uses: bitwise-media-group/github-workflows/.github/workflows/add-to-project.yaml@c80b263c992374085ef31221ccaeddd765bf9445 # v8.5.1
+    uses: bitwise-media-group/github-workflows/.github/workflows/add-to-project.yaml@08836487d2ae5f92ae1d635ec0f43d2777577f5b # v9.0.0
     with:
       project-url: https://github.com/orgs/bitwise-media-group/projects/1
       app-client-id: ${{ vars.ADD_TO_PROJECT_CLIENT_ID }}
