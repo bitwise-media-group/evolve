@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.8](https://github.com/bitwise-media-group/evolve/compare/v0.8.7...v0.8.8) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update bitwise-media-group/github-workflows action to v9 ([#641](https://github.com/bitwise-media-group/evolve/issues/641)) ([e487663](https://github.com/bitwise-media-group/evolve/commit/e487663e7e6101f69398245d573aa806119686c5))
+* **deps:** update github.com/tailscale/hujson digest to 8cf2fc3 ([#623](https://github.com/bitwise-media-group/evolve/issues/623)) ([e9ba953](https://github.com/bitwise-media-group/evolve/commit/e9ba953eca075b57f510ceeb33bc62b49a1c485d))
+* **deps:** update module charm.land/bubbletea/v2 to v2.4.0 ([#630](https://github.com/bitwise-media-group/evolve/issues/630)) ([26b69a1](https://github.com/bitwise-media-group/evolve/commit/26b69a19eff15d9c95d62b0736b46c73b78185b0))
+* **deps:** update module charm.land/bubbletea/v2 to v2.4.1 ([#631](https://github.com/bitwise-media-group/evolve/issues/631)) ([cc21f26](https://github.com/bitwise-media-group/evolve/commit/cc21f26d1c3bdb946aac91151ebf0aba333981d3))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.1 ([#626](https://github.com/bitwise-media-group/evolve/issues/626)) ([f5e6f6e](https://github.com/bitwise-media-group/evolve/commit/f5e6f6e1956b733d9da69f3f3cb87b80a5c8dfb9))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.2 ([#649](https://github.com/bitwise-media-group/evolve/issues/649)) ([2823851](https://github.com/bitwise-media-group/evolve/commit/28238512962780e9122740f6870ce76b34d11f10))
+
 ## [0.8.7](https://github.com/bitwise-media-group/evolve/compare/v0.8.6...v0.8.7) (2026-12-15)
 
 
