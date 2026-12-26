@@ -17,11 +17,11 @@ RUN apk add --no-cache ca-certificates-bundle curl
 # full tag is pinned (not the bare version) because Renovate resolves the
 # asset digest by release tag.
 # renovate: datasource=github-release-attachments depName=openai/codex versioning=regex:^rust-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
-ARG CODEX_AMD64_RELEASE=rust-v0.179.0
-ARG CODEX_AMD64_SHA256=8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74
+ARG CODEX_AMD64_RELEASE=rust-v0.180.0
+ARG CODEX_AMD64_SHA256=5e71d014a798f154f0bf569f7b3b580b6506ddc3981fadbe8c7947c9bb8ea008
 # renovate: datasource=github-release-attachments depName=openai/codex versioning=regex:^rust-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
-ARG CODEX_ARM64_RELEASE=rust-v0.179.0
-ARG CODEX_ARM64_SHA256=822d7addc8c196cb61a6e34a6f5f95bbd8a60932c348784e70d6535582097a04
+ARG CODEX_ARM64_RELEASE=rust-v0.180.0
+ARG CODEX_ARM64_SHA256=4ed8e88d543f90fb5d695303f739f3ec50a515cf1d8cf04f6c24e3d5c9b7409c
 
 ARG TARGETARCH
 # hadolint ignore=DL4006
