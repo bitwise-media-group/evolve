@@ -34,6 +34,6 @@ permissions:
 
 jobs:
   analyze:
-    uses: bitwise-media-group/github-workflows/.github/workflows/security.yaml@08836487d2ae5f92ae1d635ec0f43d2777577f5b # v9.0.0
+    uses: bitwise-media-group/github-workflows/.github/workflows/security.yaml@cbd527afed96323d34a868a4d3d778491e6d4977 # v9.0.1
     with:
       languages: actions,go
