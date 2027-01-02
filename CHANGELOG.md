@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.8.9](https://github.com/bitwise-media-group/evolve/compare/v0.8.8...v0.8.9) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update bitwise-media-group/github-workflows action to v9.0.1 ([#670](https://github.com/bitwise-media-group/evolve/issues/670)) ([3965279](https://github.com/bitwise-media-group/evolve/commit/39652799b5f59ba42997b8f565790e70e2dc7a11))
+* **deps:** update module charm.land/bubbletea/v2 to v2.4.2 ([#665](https://github.com/bitwise-media-group/evolve/issues/665)) ([54a97f8](https://github.com/bitwise-media-group/evolve/commit/54a97f8c2ce40915fadb82d5487098c378f4afc0))
+* **deps:** update module charm.land/lipgloss/v2 to v2.1.2 ([#666](https://github.com/bitwise-media-group/evolve/issues/666)) ([207e374](https://github.com/bitwise-media-group/evolve/commit/207e3742fa26d38fcd17c3d5f8edc20b2a324f19))
+
 ## [0.8.8](https://github.com/bitwise-media-group/evolve/compare/v0.8.7...v0.8.8) (2026-12-29)
 
 
